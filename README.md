@@ -38,7 +38,7 @@ agent: workbench-laravel        # a set's agent name is its repository name
 workspace: .
 kits:
   - docker.io/bmillerz/workbench-laravel:2.0.1
-  - docker.io/bmillerz/claude-config:2.1.0
+  - docker.io/bmillerz/claude-config:2.2.0
 ports:
   - sandbox: 8000
     host: 8000
@@ -125,6 +125,15 @@ sbx env exec -it -- ~/session-deck --repo "$PWD"   # from the project folder
 A running deck restarts itself when its own file changes, so re-streaming
 updates an open one in place. Tests: `python3 -I tests/test_session_deck.py`
 (prints `ok`; needs git).
+
+## No Claude co-author line
+
+`claude-config` tells Claude to leave `Co-Authored-By: Claude` out of commits,
+and a `PreToolUse` hook (`files/no-claude-trailer`) blocks a `git commit` or
+`git merge` that has it anyway; Claude then retries without. It works in every
+repo and leaves each repo's own git hooks alone. It reads the command only, so
+a message kept in a file written earlier gets past it. Test:
+`python3 -I tests/test_no_claude_trailer.py` (prints `ok`; needs jq).
 
 ## Plugins, MCP and skills
 

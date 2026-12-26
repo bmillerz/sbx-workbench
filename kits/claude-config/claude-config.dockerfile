@@ -16,6 +16,7 @@ RUN npm install -g --prefix /out/usr/local "ccstatusline@${CCSTATUSLINE_VERSION}
 
 COPY files/settings.json files/ccstatusline.json /out/usr/local/share/claude-config/
 COPY --chmod=755 files/statusline /out/usr/local/bin/claude-config-statusline
+COPY --chmod=755 files/no-claude-trailer /out/usr/local/bin/claude-config-no-claude-trailer
 
 # The session monitor: one stdlib-only Python file, run on the workload's
 # python3, which the descriptor requires. Its tests live in tests/.

@@ -7,5 +7,19 @@
   "effortLevel": "high",
   "includeCoAuthoredBy": false,
   "gitAttribution": false,
-  "tui": "fullscreen"
+  "tui": "fullscreen",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/local/bin/claude-config-no-claude-trailer",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
 }
