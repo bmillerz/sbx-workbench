@@ -13,12 +13,12 @@ sourceUrl: https://github.com/bmillerz/sbx-workbench/tree/main/kits/claude-confi
 
 # The kit's own release, and the tag it publishes under. Bump it when the
 # overlay or these declarations change — never rebuild a published tag.
-version: "2.1.0"
+version: "2.2.0"
 
 # `claude` orders this kit's install hook after the claude kit's, which
 # seeds settings.json from scratch on every create — merging before that
 # would be overwritten. `deb/jq` is derived from the workload's dpkg
-# database; the merge needs it. `deb/python3` runs session-deck. node (for
+# database; the merge and the no-claude-trailer hook need it. `deb/python3` runs session-deck. node (for
 # ccstatusline) can't be required: Ubuntu's nodejs version carries a `~`,
 # so publishing drops deb/nodejs.
 requires: ["claude", "deb/jq", "deb/python3"]

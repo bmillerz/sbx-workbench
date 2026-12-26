@@ -1,0 +1,10 @@
+#!/bin/sh
+# Claude Code PreToolUse hook for Bash: refuse a git commit or merge whose
+# message credits Claude as co-author. includeCoAuthoredBy only stops Claude
+# Code asking for the trailer; the model still types it from habit. Exit 2
+# blocks the call and hands stderr to the model, which retries without it.
+cmd=$(jq -r '.tool_input.command // empty') || exit 0
+printf '%s\n' "$cmd" | grep -qiE 'co-authored-by: *claude[^<]*<noreply@anthropic\.com>' || exit 0
+printf '%s\n' "$cmd" | grep -qE '(^|[^[:alnum:]_-])git[[:space:]]([^;&|]*[[:space:]])?(commit|merge)([[:space:]]|$)' || exit 0
+echo 'Blocked: leave the "Co-Authored-By: Claude" line out of the commit message, then run the command again.' >&2
+exit 2
